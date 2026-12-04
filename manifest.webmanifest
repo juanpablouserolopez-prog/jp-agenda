@@ -1,9 +1,1 @@
-{
-  "name": "JP Cerrajeros Agenda",
-  "short_name": "JP Agenda",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "background_color": "#0c0c0d",
-  "theme_color": "#101010"
-}
+{"name":"JP Cerrajeros · Panel de gestión","short_name":"JP Agenda","start_url":"./","scope":"./","display":"standalone","background_color":"#0b0d11","theme_color":"#0b0d11","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
