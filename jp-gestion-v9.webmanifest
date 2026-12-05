@@ -1,0 +1,17 @@
+{
+  "id": "./prueba-v15.html",
+  "name": "JP Gestión · JP Cerrajeros",
+  "short_name": "JP Gestión",
+  "description": "Panel privado de gestión de JP Cerrajeros",
+  "start_url": "./prueba-v15.html?homescreen=jpgestion-v15",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b0d11",
+  "theme_color": "#0b0d11",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
