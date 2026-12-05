@@ -1,9 +1,9 @@
 {
-  "id": "./prueba-v7.html",
+  "id": "./prueba-v13.html",
   "name": "JP Gestión · JP Cerrajeros",
   "short_name": "JP Gestión",
   "description": "Panel privado de gestión de JP Cerrajeros",
-  "start_url": "./prueba-v7.html?homescreen=jpgestion-v7",
+  "start_url": "./prueba-v13.html?homescreen=jpgestion-v13",
   "scope": "./",
   "display": "standalone",
   "display_override": [
