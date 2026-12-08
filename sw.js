@@ -1,42 +1,69 @@
-const C = 'jp-agenda-v1';
+const CACHE_NAME = 'jp-agenda-v2';
 
+const APP_FILES = [
+  './prueba-v15.html',
+  './jp-gestion-v9.webmanifest'
+];
+
+const OPTIONAL_FILES = [
+  './icon-192.png',
+  './icon-512.png'
+];
+
+// INSTALACIÓN
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(C).then(cache =>
-      cache.addAll([
-        './',
-        './index.html',
-        './manifest.webmanifest',
-        './icon-192.png',
-        './icon-512.png'
-      ])
-    )
+    caches.open(CACHE_NAME).then(async cache => {
+      await cache.addAll(APP_FILES);
+
+      await Promise.all(
+        OPTIONAL_FILES.map(file =>
+          cache.add(file).catch(error => {
+            console.warn('No se pudo guardar en caché:', file, error);
+          })
+        )
+      );
+    })
   );
+
   self.skipWaiting();
 });
 
+// ACTIVACIÓN
 self.addEventListener('activate', event => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
 });
 
+// CACHÉ Y CONEXIÓN
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
-    caches.match(event.request).then(response =>
-      response || fetch(event.request)
-    )
+    caches.match(event.request).then(response => {
+      return response || fetch(event.request);
+    })
   );
 });
 
+// RECEPCIÓN DE NOTIFICACIONES PUSH
 self.addEventListener('push', event => {
   let data = {};
 
   try {
     data = event.data ? event.data.json() : {};
-  } catch {
+  } catch (error) {
     data = {
-      body: event.data ? event.data.text() : 'Tienes un aviso pendiente'
+      body: event.data
+        ? event.data.text()
+        : 'Tienes un aviso pendiente'
     };
   }
 
@@ -48,7 +75,7 @@ self.addEventListener('push', event => {
     badge: './icon-192.png',
     tag: data.tag || 'jp-recordatorio',
     data: {
-      url: data.url || './'
+      url: data.url || './prueba-v15.html'
     }
   };
 
@@ -57,11 +84,12 @@ self.addEventListener('push', event => {
   );
 });
 
+// AL PULSAR UNA NOTIFICACIÓN
 self.addEventListener('notificationclick', event => {
   event.notification.close();
 
   const targetUrl = new URL(
-    event.notification.data?.url || './',
+    event.notification.data?.url || './prueba-v15.html',
     self.location.origin
   ).href;
 
